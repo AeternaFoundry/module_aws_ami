@@ -34,25 +34,29 @@ Optional:
     - ephemeral_block_device (block):
         - device_name (required)
         - virtual_name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     name                = string
-    tpm_support         = optional(string)
-    tags_all            = optional(map(string))
-    tags                = optional(map(string))
-    sriov_net_support   = optional(string)
-    root_device_name    = optional(string)
-    region              = optional(string)
-    ramdisk_id          = optional(string)
-    kernel_id           = optional(string)
-    imds_support        = optional(string)
-    image_location      = optional(string)
-    ena_support         = optional(bool)
-    description         = optional(string)
-    deprecation_time    = optional(string)
-    boot_mode           = optional(string)
     architecture        = optional(string)
+    boot_mode           = optional(string)
+    deprecation_time    = optional(string)
+    description         = optional(string)
+    ena_support         = optional(bool)
+    image_location      = optional(string)
+    imds_support        = optional(string)
+    kernel_id           = optional(string)
+    ramdisk_id          = optional(string)
+    region              = optional(string)
+    root_device_name    = optional(string)
+    sriov_net_support   = optional(string)
+    tags                = optional(map(string))
+    tags_all            = optional(map(string))
+    tpm_support         = optional(string)
     uefi_data           = optional(string)
     virtualization_type = optional(string)
     ebs_block_device = optional(list(object({
@@ -70,6 +74,11 @@ EOT
       device_name  = string
       virtual_name = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -77,7 +86,7 @@ EOT
         v.imds_support == null || (contains(["v2.0"], v.imds_support))
       )
     ])
-    error_message = "must be one of: v2.0"
+    error_message = "must be one of: \"v2.0\""
   }
   # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
